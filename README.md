@@ -156,6 +156,17 @@ Remaining stutter after the fix is mostly not shader related: level streaming ru
 
 A missing key uses the built-in default, which is the same except `ad_sdk` (built-in 1, forwarding like stock).
 
+### Optional Steam Deck LCD settings
+
+If you see short drops when entering a new area, try these two values in the existing `[dxhrfix]` section with `precreate=1`. Restart the game after editing.
+
+```ini
+pool_threads=2
+precreate_max_per_sec=750
+```
+
+On one LCD Deck running Proton at 1080p, frames longer than 20 ms fell from 3.06 to 1.29 per 1,000 across two different play sessions. Both runs used the same [CPU affinity and frequency settings](docs/steam-deck-cpu.md). The routes differed, so results may vary. A lower rate can leave work queued until a shader is needed. To revert, set `pool_threads=auto` and `precreate_max_per_sec=0` and restart.
+
 ## Launch options
 
 None are required. For benchmarking on Linux, MangoHud can log every frame to a CSV. Set `fps_limit` a few fps under your monitor's refresh rate (72 was used for a 75 Hz display) so every run has the same flat baseline and anything above it is a stall:
