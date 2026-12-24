@@ -165,7 +165,7 @@ pool_threads=2
 precreate_max_per_sec=750
 ```
 
-On one LCD Deck running Proton at 1080p, frames longer than 20 ms fell from 3.06 to 1.29 per 1,000 across two different play sessions. Both runs used custom CPU affinity and clock settings. The routes differed, so results may vary. A lower rate can leave work queued until a shader is needed. To revert, set `pool_threads=auto` and `precreate_max_per_sec=0` and restart.
+On one LCD Deck running Proton at 1080p, frames longer than 20 ms fell from 3.06 to 1.29 per 1,000 across two different play sessions. Both runs used the same [CPU affinity and frequency settings](docs/steam-deck-cpu.md). The routes differed, so results may vary. A lower rate can leave work queued until a shader is needed. To revert, set `pool_threads=auto` and `precreate_max_per_sec=0` and restart.
 
 ## Launch options
 
